@@ -1,28 +1,32 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const session = require("express-session");
-require('dotenv').config();
+
 const app = express();
-const usuariosRutas = require("./routes/RutasUsuarios");
-const productosRutas = require("./routes/rutasProducto");
-const RutasVentas = require("./routes/RutasVentas");
-app.use(cors());
+app.use(cors({ origin: "http://localhost:3001", credentials: true }));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
-app.use(session(
-    {
-        name: 'session',
-        secret: process.env.KEYS,
-        resave : false,
-        saveUninitialized: true,
-        maxAge: 1000*60*60*24,
-    }
-));
-app.use("/", usuariosRutas);
-app.use("/", productosRutas);
-app.use("/", RutasVentas);
+app.set("json replacer", (key, value) =>
+    ["password", "salt"].includes(key) ? undefined : value
+);
 
-const port=process.env.PORT || 3000;
-app.listen(port, () => {
-    console.log("Servidor en https://localhost:"+port);
-});
+if (!process.env.KEYS) throw new Error("Define KEYS en backend/.env para iniciar la sesión.");
+app.use(session({
+    name: "session",
+    secret: process.env.KEYS,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { maxAge: 86400000, httpOnly: true, sameSite: "lax" },
+}));
+
+app.use("/", require("./routes/RutasUsuarios"));
+app.use("/", require("./routes/rutasProducto"));
+app.use("/", require("./routes/RutasVentas"));
+
+if (require.main === module) {
+    const port = process.env.PORT || 3000;
+    app.listen(port, "localhost", () => console.log("API en http://localhost:" + port));
+}
+
+module.exports = app;

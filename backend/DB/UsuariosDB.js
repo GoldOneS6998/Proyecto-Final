@@ -12,7 +12,7 @@ function validarUser(usuario) {
 
 async function mostrarUsuarios() {
     const usuarios = await usuariosDB.get();
-    usuariosValidos=[];
+    const usuariosValidos=[];
     usuarios.forEach(usuario => {
         const usuario1 = new Usuario({id: usuario.id,...usuario.data()});
         if (validarUser(usuario1.datos)) {
@@ -79,14 +79,14 @@ function getSesionAdmin(req) {
 async function nuevoUsuario(data){//aqui llega el password
     //console.log("asdhiuahdfouia _______--------");
     //console.log(data);
-    
+
     const {hash, salt} = encriptarPassword(data.password);
     data.password=hash;
     data.salt=salt;
-    data.tipousuario="usuario";
+    data.tipoUsuario="usuario";
     const usuario1 = await new Usuario(data);
     //console.log(usuario1.datos);
-    
+
     var usuarioValido={};
     var usuarioGuardado=false;
     if(validarUser(usuario1.datos)) {
@@ -101,10 +101,9 @@ async function nuevoUsuario(data){//aqui llega el password
 
 async function updateUsuarios(data) {
     var usuariosAct=false;
-    console.log(data);
+
     if(await buscarPorId(data.id)!=undefined) {
-        usuariosDB.doc(data.id).update({nombre:""+data.nombre});
-        usuariosDB.doc(data.id).update({usuario:""+data.usuario});
+        await usuariosDB.doc(data.id).update({nombre: data.nombre, usuario: data.usuario});
         usuariosAct = true;
     }
     return usuariosAct;
@@ -113,7 +112,7 @@ async function updateUsuarios(data) {
 async function borrarUsuario(id) {
     var usuarioBorrado=false;
     if (await buscarPorId(id)!=undefined) {
-        usuariosDB.doc(id).delete();
+        await usuariosDB.doc(id).delete();
         usuarioBorrado=true;
     }
     return usuarioBorrado;

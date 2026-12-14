@@ -13,7 +13,7 @@ function validar(venta){
 
 async function mostrarVentas() {
     const ventas = await ventaDB.get();
-    ventasValidas = [];
+    const ventasValidas = [];
     ventas.forEach(venta => {
         const venta1 = new Venta({id:venta.id, ...venta.data()});
         if(validar(venta1.datos)) {
@@ -51,12 +51,10 @@ async function updateVentas(data) {
     data.fechaA = fechaHora().fecha+", "+fechaHora().hora+" UTC-6";
     var ventaAct=false;
     if(await buscarPorId(data.id)!=undefined) {
-        ventaDB.doc(data.id).update({estatus:"Vendido"});
-        ventaDB.doc(data.id).update({fecha:data.fechaA});
-        ventaDB.doc(data.id).update({idUsuario:data.idUsuario});
-        ventaDB.doc(data.id).update({idProducto:data.idProducto});
-        ventaDB.doc(data.id).update({cantidad:data.cantidad});
-        ventaDB.doc(data.id).update({total:data.total});
+        const { idUsuario, idProducto, cantidad, total } = data;
+        await ventaDB.doc(data.id).update({
+            estatus: "Vendido", fecha: data.fechaA, idUsuario, idProducto, cantidad, total
+        });
         ventaAct = true;
     }
     return ventaAct;
@@ -65,7 +63,7 @@ async function updateVentas(data) {
 async function upEstatusVentas(id) {
     var ventaAct=false;
     if(await buscarPorId(id)!=undefined) {
-        ventaDB.doc(id).update({estatus:"Cancelado"});
+        await ventaDB.doc(id).update({estatus:"Cancelado"});
         ventaAct = true;
     }
     return ventaAct;
@@ -74,7 +72,7 @@ async function upEstatusVentas(id) {
 async function borrarVenta(id) {
     var ventaBorrada=false;
     if(await buscarPorId(id)!=undefined) {
-        ventaDB.doc(id).delete();
+        await ventaDB.doc(id).delete();
         ventaBorrada = true;
     }
     return ventaBorrada;

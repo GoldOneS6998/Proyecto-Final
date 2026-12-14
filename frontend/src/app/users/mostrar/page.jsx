@@ -1,14 +1,8 @@
-"use client"
+export const dynamic = "force-dynamic";
+
 import axios from "axios";
 import BorrarUsuario from "@/components/borrarUsuario";
 import Link from 'next/link';
-
-async function getSessionUsuario() {
-    console.log("Estas en getSession");
-    const url="http://localhost:3000/getSesionUsuario";
-    const sesionValida=await axios.get(url);
-    console.log(sesionValida.data);
-}
 
 async function getUsuarios() {
     const url="http://localhost:3000";
@@ -17,7 +11,7 @@ async function getUsuarios() {
 }
 
 export default async function Usuarios() {
-    getSessionUsuario();
+
     var users=await getUsuarios();
     return (
         <div>

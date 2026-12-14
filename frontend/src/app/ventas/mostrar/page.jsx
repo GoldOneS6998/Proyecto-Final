@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import axios from "axios";
 import CancelarV from "@/components/cancelarVenta";
 import Link from 'next/link';

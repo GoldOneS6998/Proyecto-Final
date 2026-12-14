@@ -10,7 +10,7 @@ function validar(producto){
 }
 async function mostrarProducto(){
     const productos = await productoDB.get();
-    productosValidos = [];
+    const productosValidos = [];
     productos.forEach(producto => {
         const producto1 = new Producto({id:producto.id, ...producto.data()});
         if(validar(producto1.datos)){
@@ -22,6 +22,7 @@ async function mostrarProducto(){
 async function buscarPorIdProduct(id) {
     var productoValidado;
     const producto = await productoDB.doc(id).get();
+    if (!producto.exists) return undefined;
     const producto1 = new Producto({id:producto.id, ...producto.data()});
     if (validar(producto1.datos)) {
         productoValidado = producto1.datos;
@@ -40,21 +41,17 @@ async function nuevoProducto(data) {
     return productSave;
 }
 async function updateProductos(data) {
-    var productoAct=false;
-    if(await buscarPorId(data.id)!=undefined) {
-        productoDB.doc(data.id).update({nombre:data.nombre});
-        productoDB.doc(data.id).update({cantidad:data.cantidad});
-        productoDB.doc(data.id).update({precio:data.precio});
-        productoAct = true;
-    }
-    return productoAct;
+    const producto = new Producto(data);
+    if (!data.id || !validar(producto.datos) || !await buscarPorIdProduct(data.id)) return false;
+    const { nombre, cantidad, precio } = producto.datos;
+    await productoDB.doc(data.id).update({ nombre, cantidad, precio });
+    return true;
 }
+
 async function borrarProducto(id) {
-    var productoErrease = true;
-    if(await buscarPorId(id) != undefined){
-        productoDB.doc(id).delete();
-    }
-    return productoErrease;
+    if (!await buscarPorIdProduct(id)) return false;
+    await productoDB.doc(id).delete();
+    return true;
 }
 
 module.exports ={

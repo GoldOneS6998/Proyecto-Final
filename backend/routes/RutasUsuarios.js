@@ -21,7 +21,6 @@ rutas.post("/nuevoUsuario",async(req,res)=>{
 });
 
 rutas.post("/updateUsuario",async(req,res)=>{
-    console.log(req.body);
     var usuarioGuardado = await updateUsuarios(req.body);
     res.json(usuarioGuardado);
 });
@@ -33,16 +32,11 @@ rutas.delete("/borrarUsuario/:id",async (req,res)=>{
 
 rutas.post("/login", async(req, res) => {
     const usuarioCorrecto = await login(req.body.usuario,req.body.password,req);
-    console.log("Login ------");
-    console.log(usuarioCorrecto.usuario);
-    console.log(usuarioCorrecto.password);
     res.json(usuarioCorrecto);
 });
 
 rutas.get("/getSesionUsuario", (req, res)=>{
-    console.log("getSessionUsuario--------");
-    console.log();
-    
+
     res.json(getSesionUsuario(req));
 });
 

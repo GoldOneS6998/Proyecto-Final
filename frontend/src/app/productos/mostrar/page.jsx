@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import axios from "axios";
 import BorrarProducto from "@/components/borrarProducto"
 import Link from 'next/link';

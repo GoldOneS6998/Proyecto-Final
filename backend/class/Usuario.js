@@ -1,13 +1,13 @@
 class Usuario{
     constructor(data){
         //console.log(data);
-        
+
         this.id=data.id;
         this.nombre=data.nombre;
         this.usuario=data.usuario;
         this.password=data.password;
         this.salt=data.salt;
-        this.tipoUsuario=data.tipousuario;
+        this.tipoUsuario=data.tipoUsuario ?? data.tipousuario;
     }
     set id(id){
         this._id = id;
@@ -63,7 +63,7 @@ class Usuario{
                 password:this.password,
                 salt:this.salt,
                 tipoUsuario:this.tipoUsuario
-            }    
+            }
         }else{
             return {
                 nombre:this.nombre,
@@ -77,13 +77,3 @@ class Usuario{
 }
 
 module.exports = Usuario;
-
-/*data ={
-    id:0,
-    nombre:"Miguel Aguilar",
-    usuario:"AguiMig",
-    password:"123456789"
-}
-
-const usuario1=new Usuario(data);
-console.console(usuario1);*/

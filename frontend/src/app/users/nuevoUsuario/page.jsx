@@ -24,7 +24,7 @@ export default function Nuevo() {
                     <div className="card-body">
                         <input type="text" className="form-control mb-3" style={{height:"50px"}} id="nombre" placeholder="Nombre" autoFocus/>
                         <input type="text" className="form-control mb-3" style={{height:"50px"}} id="usuario" placeholder="Usuario"/>
-                        <input type="text" className="form-control" style={{height:"50px"}} id="password" placeholder="Password"/>
+                        <input type="password" autoComplete="new-password" className="form-control" style={{height:"50px"}} id="password" placeholder="Password"/>
                     </div>
                     <div className="card-footer">
                         <button style={{height:"50px"}} className="btn btn-primary col w-100">Guardar nuevo Usuario</button>
