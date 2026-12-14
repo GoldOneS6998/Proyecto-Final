@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Registro de ventas</title>
+  <desc id="desc">Del catálogo al registro de una operación. React   /   Express   /   Firestore</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#c2affd" opacity=".24"/></pattern>
+    <linearGradient id="fade"><stop stop-color="#1c2040"/><stop offset="1" stop-color="#1c2040" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="22" fill="#1c2040"/>
+  <rect width="510" x="670" y="12" height="296" fill="url(#dots)"/>
+  <rect width="230" x="669" height="320" fill="url(#fade)"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <path stroke="#c2affd" stroke-width="7" stroke-linecap="round" d="M64 60h47"/>
+    <text x="62" y="150" font-size="68" font-weight="700" fill="#fff" letter-spacing="-3">Registro de ventas</text>
+    <text x="65" y="201" font-size="30" fill="#ebf1f7">Del catálogo al registro de una operación</text>
+    <text x="66" y="263" font-size="21" font-weight="600" fill="#c2affd" xml:space="preserve">React   /   Express   /   Firestore</text>
+  </g>
+  <g transform="translate(948 160)" fill="none" stroke="#c2affd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(8)"><path d="M-94-100H74V94L53 74 32 94 11 74-10 94-31 74-52 94-73 74-94 94Z" fill="#1c2040"/><path d="M-66-69h65M-66-42h107M-66-14h67M-66 24h29m-29 19h21"/><circle cx="72" cy="37" r="60" fill="#c2affd"/><path stroke="#1c2040" stroke-width="9" d="M39 54l25-27 16 13 24-25m-23 0h23v23"/></g>
+  </g>
+</svg>

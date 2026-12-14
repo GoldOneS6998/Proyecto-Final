@@ -21,7 +21,7 @@ rutas.post("/ventas/updateVentas", async (req, res) => {
     res.json(ventasUpdate);
 });
 
-rutas.get("/ventas/upEstatusVentas/:id", async (req, res) => {
+rutas.patch("/ventas/upEstatusVentas/:id", async (req, res) => {
     var ventaUpdate = await upEstatusVentas(req.params.id);
     res.json(ventaUpdate);
 });

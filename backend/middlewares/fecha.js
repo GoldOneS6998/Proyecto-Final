@@ -11,8 +11,6 @@ var fechaHora=()=>{
         fecha:`${día}/${mes}/${año}`,
         hora: `${horas}:${minutos}:${segundos}`
     }
-    console.log(`Fecha: ${día}/${mes}/${año}`);
-    console.log(`Hora: ${horas}:${minutos}:${segundos}`);
     return date;
 }
 

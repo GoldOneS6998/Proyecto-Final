@@ -1,14 +1,35 @@
-"use client"
-import axios from "axios"
-import Link from "next/link"
-export default function cancelarV({id}) {
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import axios from "axios";
+
+export default function CancelarVenta({ id }) {
+    const router = useRouter();
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState("");
+
     async function cancelar() {
-        console.log("Cancelar venta");
-        const url="http://localhost:3000/ventas/upEstatusVentas/"+id;
-        const respuesta = await axios.get(url);
-        window.location.replace("/ventas/mostrar");
+        if (!window.confirm("¿Cancelar esta venta?")) return;
+        setBusy(true);
+        setError("");
+        try {
+            const { data } = await axios.patch("http://localhost:3000/ventas/upEstatusVentas/" + id);
+            if (!data) throw new Error();
+            router.refresh();
+        } catch {
+            setError("No se pudo cancelar la venta.");
+        } finally {
+            setBusy(false);
+        }
     }
+
     return (
-        <Link href="" onClick={cancelar}>cancelar</Link>
+        <>
+            <button className="btn btn-sm btn-outline-danger" disabled={busy} onClick={cancelar}>
+                {busy ? "Cancelando…" : "Cancelar"}
+            </button>
+            {error && <span role="alert">{error}</span>}
+        </>
     );
 }
